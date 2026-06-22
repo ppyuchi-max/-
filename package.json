@@ -1,0 +1,15 @@
+{
+  "name": "reading-manager",
+  "version": "1.0.0",
+  "description": "Korea University Crimson themed Reading Record and Material Manager",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^28.3.3"
+  }
+}
