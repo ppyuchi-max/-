@@ -1,0 +1,795 @@
+/* --- 디자인 시스템 토큰 --- */
+:root {
+  --color-primary: #861F41; /* 고려대학교 크림슨 */
+  --color-primary-hover: #691530;
+  --color-accent: #D6C291; /* 골드 / 클래식 아이보리 */
+  --color-bg-dark: #0f1013; /* 메인 배경 */
+  --color-bg-panel: rgba(28, 30, 36, 0.7); /* 글래스 패널 */
+  --color-bg-card: rgba(38, 41, 50, 0.85); /* 카드 배경 */
+  --color-border: rgba(214, 194, 145, 0.15); /* 은은한 골드 테두리 */
+  --color-border-focus: rgba(134, 31, 65, 0.6);
+  --color-text-main: #f3f4f6; /* 메인 텍스트 */
+  --color-text-muted: #9ca3af; /* 뮤트 텍스트 */
+  
+  /* 자료 종류별 색상 */
+  --color-type-book: #c29f49; /* 책 - 황토색/골드 */
+  --color-type-paper: #3b82f6; /* 논문 - 블루 */
+  --color-type-article: #10b981; /* 기사 - 에메랄드 */
+  --color-type-report: #8b5cf6; /* 보고서 - 퍼플 */
+  
+  --font-sans: 'Inter', 'Noto Sans KR', sans-serif;
+  --font-title: 'Outfit', 'Inter', 'Noto Sans KR', sans-serif;
+  --border-radius-sm: 8px;
+  --border-radius-md: 14px;
+  --border-radius-lg: 20px;
+  --shadow-premium: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- 초기화 및 전역 스타일 --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* 스크롤바 커스텀 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-hover);
+}
+
+/* 배경 장식 */
+.bg-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(150px);
+  z-index: -1;
+  opacity: 0.15;
+  pointer-events: none;
+}
+.bg-glow-1 {
+  background: var(--color-primary);
+  top: -100px;
+  right: -100px;
+}
+.bg-glow-2 {
+  background: var(--color-accent);
+  bottom: -200px;
+  left: -200px;
+}
+
+/* --- 공통 컴포넌트 --- */
+.btn {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  padding: 10px 18px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition-smooth);
+}
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+.btn-xs {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+.btn-block {
+  display: flex;
+  width: 100%;
+}
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(134, 31, 65, 0.3);
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+}
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-text-main);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* 폼 요소 */
+.form-group {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-group-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 12px;
+}
+label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+input, select, textarea {
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-main);
+  padding: 10px 14px;
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  transition: var(--transition-smooth);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(134, 31, 65, 0.2);
+}
+
+/* 배지 */
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.badge-book { background: rgba(194, 159, 73, 0.15); color: var(--color-type-book); border: 1px solid rgba(194, 159, 73, 0.3); }
+.badge-paper { background: rgba(59, 130, 246, 0.15); color: var(--color-type-paper); border: 1px solid rgba(59, 130, 246, 0.3); }
+.badge-article { background: rgba(16, 185, 129, 0.15); color: var(--color-type-article); border: 1px solid rgba(16, 185, 129, 0.3); }
+.badge-report { background: rgba(139, 92, 246, 0.15); color: var(--color-type-report); border: 1px solid rgba(139, 92, 246, 0.3); }
+
+/* --- 1. 인증 화면 --- */
+.page-container {
+  display: none;
+  min-height: 100vh;
+}
+.page-container.active {
+  display: flex;
+  flex-direction: column;
+}
+
+#auth-container {
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.auth-card {
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(12px);
+  border-radius: var(--border-radius-lg);
+  padding: 40px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: var(--shadow-premium);
+  animation: fadeIn 0.5s ease-out;
+}
+.auth-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.ku-logo {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 15px;
+  background-image: url('https://www.korea.ac.kr/_res/korea/img/common/logo.png'); /* 고려대 기본 로고 */
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: drop-shadow(0px 2px 6px rgba(134, 31, 65, 0.5));
+}
+.auth-header h1 {
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text-main);
+  letter-spacing: -0.5px;
+}
+.auth-header p {
+  font-size: 13px;
+  color: var(--color-accent);
+  margin-top: 4px;
+}
+
+.auth-section {
+  display: none;
+}
+.auth-section.active {
+  display: block;
+}
+.auth-section h2 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  border-left: 4px solid var(--color-primary);
+  padding-left: 8px;
+}
+
+.auth-success {
+  color: #10b981;
+  font-size: 13px;
+  margin-bottom: 12px;
+  min-height: 18px;
+}
+
+.auth-error {
+  color: #ef4444;
+  font-size: 13px;
+  margin-bottom: 12px;
+  min-height: 18px;
+}
+
+.form-status-msg {
+  font-size: 13px;
+  margin-top: 10px;
+  min-height: 18px;
+  text-align: center;
+  transition: var(--transition-smooth);
+}
+.form-status-msg.success { color: #10b981; }
+.form-status-msg.error { color: #ef4444; }
+.auth-switch {
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-top: 20px;
+}
+.auth-switch a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 4px;
+}
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+/* --- 2. 메인 대시보드 화면 --- */
+.app-header {
+  background: rgba(15, 16, 19, 0.85);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(12px);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ku-logo-small {
+  width: 32px;
+  height: 32px;
+  background-image: url('https://www.korea.ac.kr/_res/korea/img/common/logo.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.univ-title {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--color-accent);
+  line-height: 1.2;
+}
+.dept-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.user-badge {
+  font-size: 14px;
+  color: var(--color-text-main);
+  background-color: rgba(134, 31, 65, 0.15);
+  border: 1px solid rgba(134, 31, 65, 0.3);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+/* 레이아웃 구조 */
+.app-content {
+  display: flex;
+  flex: 1;
+  padding: 30px;
+  gap: 30px;
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.sidebar {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.main-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 카드 패널 */
+.card {
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-premium);
+  backdrop-filter: blur(10px);
+}
+.sidebar-section h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: var(--color-text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sidebar-section h3 .icon {
+  font-size: 18px;
+}
+
+.section-desc {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-bottom: 15px;
+}
+
+/* 태그 입력 및 관리 */
+.tag-input-wrapper {
+  display: flex;
+  gap: 8px;
+}
+.tag-input-wrapper input {
+  flex: 1;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.temp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  min-height: 24px;
+}
+.tag-badge {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-text-main);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+.tag-badge:hover {
+  background: rgba(134, 31, 65, 0.15);
+  border-color: var(--color-primary);
+}
+.tag-badge .remove-tag {
+  color: var(--color-text-muted);
+  font-weight: bold;
+  cursor: pointer;
+}
+.tag-badge .remove-tag:hover {
+  color: #ef4444;
+}
+
+/* 글로벌 태그 필터 */
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tag-filter-item {
+  background: rgba(214, 194, 145, 0.05);
+  border: 1px solid rgba(214, 194, 145, 0.12);
+  color: var(--color-text-muted);
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+.tag-filter-item:hover, .tag-filter-item.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(134, 31, 65, 0.3);
+}
+
+/* 메인 패널 헤더 */
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border);
+  padding: 16px 24px;
+  border-radius: var(--border-radius-md);
+  backdrop-filter: blur(10px);
+}
+.panel-title-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.panel-title-area h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.material-count {
+  background-color: var(--color-primary);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.search-bar {
+  position: relative;
+  width: 300px;
+}
+.search-bar input {
+  width: 100%;
+  padding: 8px 36px 8px 14px;
+  font-size: 13px;
+  border-radius: 20px;
+}
+.search-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+/* 필터 배너 */
+.active-filter-banner {
+  background: rgba(134, 31, 65, 0.15);
+  border: 1px solid var(--color-primary);
+  padding: 10px 18px;
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  animation: slideDown 0.3s ease;
+}
+.filter-close {
+  cursor: pointer;
+  font-weight: bold;
+  opacity: 0.7;
+  transition: var(--transition-smooth);
+}
+.filter-close:hover {
+  opacity: 1;
+  color: #ef4444;
+}
+
+/* 자료 카드 그리드 */
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 20px;
+}
+
+.material-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 200px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+.material-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background-color: var(--color-text-muted);
+}
+.material-card.type-book::before { background-color: var(--color-type-book); }
+.material-card.type-paper::before { background-color: var(--color-type-paper); }
+.material-card.type-article::before { background-color: var(--color-type-article); }
+.material-card.type-report::before { background-color: var(--color-type-report); }
+
+.material-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-primary);
+  box-shadow: 0 10px 25px rgba(134, 31, 65, 0.2);
+}
+
+.card-top {
+  margin-bottom: 12px;
+}
+.card-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.reg-date {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #fff;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-author-field {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}
+.card-author-field strong {
+  color: var(--color-accent);
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 15px;
+}
+.card-tag {
+  font-size: 10px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--color-text-muted);
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+}
+.card-actions button {
+  flex: 1;
+}
+
+/* 플레이스홀더 (자료가 없을 때) */
+.no-materials {
+  background: var(--color-bg-panel);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: 60px 40px;
+  text-align: center;
+  margin-top: 10px;
+}
+.no-materials-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+.no-materials h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.no-materials p {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+/* --- 3. 상세조회 및 기록작성 모달 --- */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.modal-backdrop.active {
+  display: flex;
+  opacity: 1;
+}
+.modal {
+  background: #17181e;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  width: 100%;
+  max-width: 680px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-premium);
+  animation: scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.modal-header {
+  padding: 24px 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: sticky;
+  top: 0;
+  background: #17181e;
+  z-index: 2;
+}
+.modal-title-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 90%;
+}
+.modal-title-area h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 20px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+.modal-close:hover {
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+.modal-body {
+  padding: 30px;
+}
+
+/* 모달 메타데이터 그리드 */
+.material-metadata-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  background-color: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 16px;
+  border-radius: var(--border-radius-sm);
+}
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.meta-item.full-width {
+  grid-column: span 2;
+}
+.meta-label {
+  font-size: 11px;
+  color: var(--color-accent);
+  text-transform: uppercase;
+}
+.meta-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-main);
+}
+
+.modal-divider {
+  border: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 25px 0;
+}
+
+/* 기록 작성 폼 */
+.record-form-section h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #fff;
+}
+.record-form-section textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+.record-status-msg {
+  font-size: 13px;
+  margin-bottom: 15px;
+  min-height: 18px;
+}
+.record-status-msg.success { color: #10b981; }
+.record-status-msg.error { color: #ef4444; }
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* --- 키프레임 애니메이션 --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
